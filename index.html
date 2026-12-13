@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050a18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>星河来信 · 敬启 曾哲学姐</title>
+  <meta name="description" content="今夜星河为你亮起，这里有一段星光绘本与一封来自文艺体育部的生日来信。" />
+  <meta property="og:title" content="星河来信 · 敬启 曾哲学姐" />
+  <meta property="og:description" content="今夜星河为你亮起，祝最敬爱的曾哲学姐 21 岁生日快乐。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://jason-cloud435.github.io/starlight-letter-1213/assets/og-cover.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309142e'/%3E%3Cpath d='M32 10 L36.5 27.5 L54 32 L36.5 36.5 L32 54 L27.5 36.5 L10 32 L27.5 27.5 Z' fill='%23f5d89a'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Persistent interactive starry sky & fireworks canvas -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle atmospheric vignette & warm candlelight ambient glow -->
+  <div class="ambient-glow" id="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Minimalist safe-area floating header -->
+  <header class="top-bar" id="top-bar">
+    <button type="button" class="top-nav-btn is-hidden" id="top-back-btn" aria-label="返回上一幕">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+      <span id="top-back-label">返回</span>
+    </button>
+
+    <button type="button" class="audio-btn" id="audio-toggle" aria-label="切换星河八音盒音乐" aria-pressed="false">
+      <span class="audio-bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+      <span class="audio-label" id="audio-label">星河乐章</span>
+    </button>
+  </header>
+
+  <main class="stage" id="stage">
+    <!-- =====================================================
+         ACT 0 · 星河初启 (Romantic Starry Entrance)
+         ===================================================== -->
+    <section class="scene scene-intro is-active" id="scene-intro" aria-label="星河初启">
+      <div class="intro-inner">
+        <p class="eyebrow">2026 · 12 · 13 &nbsp;·&nbsp; 冬夜星河</p>
+        <div class="hairline-vertical" aria-hidden="true"></div>
+        <h1 class="hero-title">致 曾哲 学姐</h1>
+        <p class="hero-subtitle">今夜星河为你亮起<br />这里收藏了一段光影，和一封攒了很久的信</p>
+
+        <div class="ignite-wrap">
+          <button type="button" class="ignite-orb" id="ignite-btn" aria-label="轻触点亮今夜星火">
+            <!-- Rotating delicate golden astrolabe rings -->
+            <svg class="astrolabe-ring" viewBox="0 0 220 220" aria-hidden="true">
+              <circle cx="110" cy="110" r="98" fill="none" stroke="rgba(236, 200, 128, 0.24)" stroke-width="0.75" stroke-dasharray="3 6" />
+              <circle cx="110" cy="110" r="82" fill="none" stroke="rgba(236, 200, 128, 0.36)" stroke-width="0.75" />
+              <path d="M110 4 L110 20 M110 200 L110 216 M4 110 L20 110 M200 110 L216 110" stroke="rgba(245, 216, 154, 0.55)" stroke-width="0.9" />
+              <circle cx="110" cy="28" r="2.2" fill="#f5d89a" />
+              <circle cx="192" cy="110" r="1.6" fill="#f5d89a" opacity="0.7" />
+              <circle cx="28" cy="110" r="1.6" fill="#f5d89a" opacity="0.7" />
+            </svg>
+
+            <span class="orb-core" aria-hidden="true">
+              <span class="candle-flame">
+                <span class="flame-outer"></span>
+                <span class="flame-inner"></span>
+              </span>
+              <span class="candle-wick"></span>
+              <span class="candle-stem"></span>
+            </span>
+          </button>
+
+          <p class="ignite-hint">轻触星火 · 开启今夜</p>
+        </div>
+
+        <p class="intro-footnote">建议轻开手机声音 · 聆听星河八音盒</p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         ACT 1 · 星光绘本 (3 Customized Storybook Chapters)
+         ===================================================== -->
+    <section class="scene scene-story" id="scene-story" aria-label="星光绘本" aria-hidden="true">
+      <div class="story-shell">
+        <div class="story-progress" role="tablist" aria-label="故事章节进度">
+          <button type="button" class="progress-star is-active" data-index="0" aria-label="第一幕：微光成炬" aria-selected="true">
+            <span class="star-glyph">✦</span>
+            <span class="star-name">壹</span>
+          </button>
+          <span class="progress-line" aria-hidden="true"></span>
+          <button type="button" class="progress-star" data-index="1" aria-label="第二幕：温柔的盔甲" aria-selected="false">
+            <span class="star-glyph">✦</span>
+            <span class="star-name">贰</span>
+          </button>
+          <span class="progress-line" aria-hidden="true"></span>
+          <button type="button" class="progress-star" data-index="2" aria-label="第三幕：奔赴星辰" aria-selected="false">
+            <span class="star-glyph">✦</span>
+            <span class="star-name">叁</span>
+          </button>
+        </div>
+
+        <div class="story-viewport" id="story-viewport">
+          <article class="story-card is-current" data-chapter="0">
+            <div class="art-frame">
+              <img src="./assets/scene1.jpg" alt="星夜校园露台上提着星灯的学姐插画" loading="eager" decoding="async" />
+              <div class="art-vignette" aria-hidden="true"></div>
+              <span class="art-corner tl" aria-hidden="true"></span>
+              <span class="art-corner tr" aria-hidden="true"></span>
+              <span class="art-corner bl" aria-hidden="true"></span>
+              <span class="art-corner br" aria-hidden="true"></span>
+            </div>
+            <div class="story-copy">
+              <p class="chapter-tag">壹 · 微光成炬</p>
+              <h2 class="chapter-title">文体时光 · 我们的部长</h2>
+              <p class="chapter-desc">
+                从 25 级初入校会的青涩干事起，就一直看着你一个人把文艺体育部稳稳托在肩上。台前幕后的调度、独自扛下的琐碎与责任，像一盏安静却从不熄灭的星灯，照亮了我们走来的路。
+              </p>
+            </div>
+          </article>
+
+          <article class="story-card" data-chapter="1">
+            <div class="art-frame">
+              <img src="./assets/scene2.jpg" alt="深夜星窗与烛光旁温柔微笑的学姐插画" loading="eager" decoding="async" />
+              <div class="art-vignette" aria-hidden="true"></div>
+              <span class="art-corner tl" aria-hidden="true"></span>
+              <span class="art-corner tr" aria-hidden="true"></span>
+              <span class="art-corner bl" aria-hidden="true"></span>
+              <span class="art-corner br" aria-hidden="true"></span>
+            </div>
+            <div class="story-copy">
+              <p class="chapter-tag">贰 · 温柔的盔甲</p>
+              <h2 class="chapter-title">那些被你稳稳接住的时刻</h2>
+              <p class="chapter-desc">
+                你会为文体部的好氛围而操心，尽己所能化解每一次风波；甚至在自己悄悄内耗的深夜，转过身依然温柔地疏导我们，轻声说「开开心心工作学习生活，我永远相信你」。
+              </p>
+            </div>
+          </article>
+
+          <article class="story-card" data-chapter="2">
+            <div class="art-frame">
+              <img src="./assets/scene3.jpg" alt="漫天星河与金色烟花下捧着烛光的学姐插画" loading="eager" decoding="async" />
+              <div class="art-vignette" aria-hidden="true"></div>
+              <span class="art-corner tl" aria-hidden="true"></span>
+              <span class="art-corner tr" aria-hidden="true"></span>
+              <span class="art-corner bl" aria-hidden="true"></span>
+              <span class="art-corner br" aria-hidden="true"></span>
+            </div>
+            <div class="story-copy">
+              <p class="chapter-tag">叁 · 奔赴星辰</p>
+              <h2 class="chapter-title">薪火相传 · 21 岁新程</h2>
+              <p class="chapter-desc">
+                为了不让文体部失去属于自己的依靠，你站上主席团继续护着大家；而如今，我也接过了你留下的接力棒。21 岁生日快乐——愿这一夜的星河与烟火，全都奔你而来。
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="story-controls">
+          <button type="button" class="ghost-btn is-hidden" id="story-prev-btn">上一幕</button>
+          <span class="swipe-tip" id="swipe-tip">左右轻滑翻页</span>
+          <button type="button" class="gold-btn" id="story-next-btn">
+            <span id="story-next-label">下一幕</span>
+            <span class="btn-star" aria-hidden="true">✦</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         ACT 2 · 亲启火漆信封 (Tactile Wax-Seal Envelope Ritual)
+         ===================================================== -->
+    <section class="scene scene-envelope" id="scene-envelope" aria-label="亲启星河来信" aria-hidden="true">
+      <div class="envelope-layout">
+        <div class="candle-altar" aria-hidden="true">
+          <div class="altar-halo"></div>
+          <div class="altar-candle">
+            <span class="candle-flame candle-flame-sm">
+              <span class="flame-outer"></span>
+              <span class="flame-inner"></span>
+            </span>
+            <span class="altar-wick"></span>
+            <span class="altar-body"></span>
+            <span class="altar-base"></span>
+          </div>
+        </div>
+
+        <div class="envelope-heading">
+          <p class="eyebrow">星河邮局 · 亲启</p>
+          <h2 class="envelope-lead">一封攒了很久、认真写下的信</h2>
+        </div>
+
+        <div class="envelope-stage" id="envelope-stage" role="button" tabindex="0" aria-label="轻触火漆印拆开写给曾哲学姐的信">
+          <div class="envelope-3d" id="envelope-3d">
+            <!-- Back interior of envelope -->
+            <div class="env-back"></div>
+
+            <!-- Letter sheet tucked inside, glides upward on open -->
+            <div class="env-letter-peek" aria-hidden="true">
+              <div class="peek-border">
+                <span class="peek-star">✦</span>
+                <p class="peek-salutation">致最敬爱的曾哲学姐</p>
+                <span class="peek-line"></span>
+                <span class="peek-line short"></span>
+              </div>
+            </div>
+
+            <!-- Front folds -->
+            <div class="env-fold-left" aria-hidden="true"></div>
+            <div class="env-fold-right" aria-hidden="true"></div>
+            <div class="env-fold-bottom" aria-hidden="true">
+              <div class="env-address">
+                <span class="env-to-label">敬启</span>
+                <p class="env-recipient">校会最敬爱的 曾哲学姐</p>
+                <p class="env-meta">文艺体育部 · 肖俊杰 敬上</p>
+              </div>
+            </div>
+
+            <!-- Top triangular flap that folds open in 3D -->
+            <div class="env-flap" id="env-flap" aria-hidden="true">
+              <div class="env-flap-triangle"></div>
+            </div>
+
+            <!-- Crimson-gold embossed wax seal -->
+            <div class="wax-seal" id="wax-seal">
+              <span class="wax-ring"></span>
+              <span class="wax-char">启</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="envelope-hint" id="envelope-hint">轻触火漆印 · 拆开这封星河来信</p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         ACT 3 · 写给曾哲学姐的一封信 (Heirloom Parchment Letter)
+         ===================================================== -->
+    <section class="scene scene-letter" id="scene-letter" aria-label="写给曾哲学姐的生日信" aria-hidden="true">
+      <div class="letter-scroll" id="letter-scroll">
+        <article class="letter-paper">
+          <div class="paper-inner-frame">
+            <header class="letter-header">
+              <p class="letter-postmark">✦ &nbsp;星河来信 · 2026.12.13&nbsp; ✦</p>
+              <div class="letter-divider" aria-hidden="true"></div>
+            </header>
+
+            <h2 class="letter-salutation">致最敬爱的曾哲学姐：</h2>
+
+            <div class="letter-body">
+              <p>生日快乐，新的一岁平安顺遂！</p>
+
+              <p>
+                其实我一直不太善言辞，也不太会组织什么华丽的语言，平时在校会里和你交流，大多也都是工作上的事。但今天是你的生日，有很多攒在心里很久的感谢，我想认认真真地写下来送给你。
+              </p>
+
+              <p>
+                还记得刚作为 25 级干事来到文艺体育部的时候，很多事都还不懂，是你一个人默默把整个部门扛在肩上，事无巨细、尽职尽责，带着我们一点点熟悉、一点点成长。后来我也接过了你的位置，成了现在的部长，才更加真切地明白——你当初一个人撑起文体部、守住大家口中那份“文体好氛围”，背后到底花了多少心思、受了多少累。
+              </p>
+
+              <p>
+                这一学期部门里遇到风波和矛盾的时候，其实我们都看在眼里，你为了协调大家、护住部门，已经尽了自己最大的努力。那天看到你发来的消息，说你觉得自己内耗、说怕我心里委屈，甚至小心翼翼地说“希望你不要对我失望”——当时心里真的特别触动，今天特别想认真告诉你一句：
+              </p>
+
+              <p class="letter-highlight">
+                学姐，你从来都没有让我失望过，一点都没有。
+              </p>
+
+              <p>
+                相反，你一直是我们心里最有担当、最温柔的依靠。为了文艺体育部未来的发展操心，为了怕我们没有属于自己的部门主席而站出来竞争主席团的席位，在我们情绪低落的时候耐心疏导、替我们撑腰……这些事我都记在心里，也真心觉得，能遇到你这样的部长和主席，是文体部最大的幸运。
+              </p>
+
+              <p>
+                以前你总对我们说，“开开心心工作学习生活，我永远相信你”。今天，换我把这句话送给 21 岁的你：
+              </p>
+
+              <p>
+                希望你在主席团的新旅程里一切顺利，也希望你以后别再把所有压力都往自己身上揽、别再悄悄内耗了。你已经做得特别特别好了，值得所有的认可，也值得被世界温柔以待。文艺体育部这边，我也会努力接好你的接力棒，不辜负你的信任。
+              </p>
+
+              <p>
+                词不达意，但字字真心。再次非常非常非常感谢你，曾哲学姐。<br />
+                祝你 21 岁生日快乐，岁岁常欢愉，万事皆胜意！
+              </p>
+            </div>
+
+            <footer class="letter-footer">
+              <div class="letter-stamp" aria-hidden="true">
+                <span>顺</span><span>遂</span>
+              </div>
+              <div class="letter-signature">
+                <p class="sig-role">永远敬重你的学弟</p>
+                <p class="sig-name">肖俊杰</p>
+                <p class="sig-date">2026 年 12 月 13 日 · 写于星河之下</p>
+              </div>
+            </footer>
+          </div>
+        </article>
+
+        <div class="letter-actions">
+          <button type="button" class="gold-btn gold-btn-lg" id="to-finale-btn">
+            <span>点亮满屏生日烟花</span>
+            <span class="btn-star" aria-hidden="true">✦</span>
+          </button>
+          <button type="button" class="text-link-btn" id="letter-revisit-story">重温星光绘本</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         ACT 4 · 满天烟花 · 21 岁星愿 (Interactive Fireworks Finale)
+         ===================================================== -->
+    <section class="scene scene-finale" id="scene-finale" aria-label="满天生日烟花" aria-hidden="true">
+      <div class="finale-overlay">
+        <div class="finale-message">
+          <p class="eyebrow">✦ &nbsp;2026 · 12 · 13&nbsp; ✦</p>
+          <p class="finale-en">Happy 21st Birthday</p>
+          <h2 class="finale-title">曾哲学姐，生日快乐</h2>
+          <p class="finale-wish">愿你前路星河璀璨，不再内耗<br />永远开开心心工作、学习、生活</p>
+        </div>
+
+        <div class="wish-zone">
+          <button type="button" class="wish-candle-btn" id="wish-candle-btn" aria-label="轻触许愿并吹灭生日烛光">
+            <span class="wish-candle-visual" id="wish-candle-visual" aria-hidden="true">
+              <span class="candle-flame" id="finale-flame">
+                <span class="flame-outer"></span>
+                <span class="flame-inner"></span>
+              </span>
+              <span class="wish-smoke" id="wish-smoke"></span>
+              <span class="wish-wick"></span>
+              <span class="wish-wax"></span>
+            </span>
+            <span class="wish-label" id="wish-label">轻触许个心愿 · 吹灭 21 岁烛光</span>
+          </button>
+
+          <p class="finale-tap-tip">轻触夜空任意位置，均可放飞专属烟花 ✨</p>
+        </div>
+
+        <nav class="finale-dock" aria-label="回顾与互动">
+          <button type="button" class="dock-btn" id="launch-salvo-btn">放一轮烟花</button>
+          <span class="dock-sep" aria-hidden="true"></span>
+          <button type="button" class="dock-btn" id="finale-read-letter">重读来信</button>
+          <span class="dock-sep" aria-hidden="true"></span>
+          <button type="button" class="dock-btn" id="finale-view-story">回看绘本</button>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

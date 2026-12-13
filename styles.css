@@ -1,0 +1,1497 @@
+/* =========================================================================
+   星河来信 · 敬启 曾哲学姐
+   Mobile-First Romantic Midnight Navy & Warm Champagne Gold Design System
+   Zero external font dependencies for instant WeChat / China mobile loading
+   ========================================================================= */
+
+:root {
+  /* Celestial midnight navy & warm candlelit champagne palette */
+  --sky-abyss: #040712;
+  --sky-midnight: #09132b;
+  --sky-indigo: #112147;
+  --sky-slate: #1a2d57;
+
+  --gold-bright: #f8e2b2;
+  --gold-champagne: #e6c178;
+  --gold-antique: #b88c42;
+  --gold-border: rgba(230, 193, 120, 0.34);
+  --gold-border-soft: rgba(230, 193, 120, 0.18);
+
+  --candle-core: #fff6dc;
+  --candle-amber: #ffb85c;
+  --candle-glow: rgba(255, 184, 92, 0.24);
+
+  --ink-starlight: #f3f6fc;
+  --ink-mist: rgba(226, 234, 248, 0.78);
+  --ink-whisper: rgba(206, 218, 240, 0.56);
+
+  --paper-top: #fdf8ed;
+  --paper-bottom: #f3e7cf;
+  --paper-ink: #2f251b;
+  --paper-ink-soft: #665543;
+  --seal-crimson: #942a32;
+  --seal-crimson-deep: #6b1a20;
+
+  /* Native high-craft Chinese serif & editorial stack (iOS + Android + HarmonyOS) */
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-calligraphy: "Kaiti SC", "STKaiti", "KaiTi", "BiauKai", "Songti SC", serif;
+
+  /* Safe-area insets */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--sky-abyss);
+  color: var(--ink-starlight);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* =========================================================================
+   Persistent Sky Canvas & Warm Candlelight Ambient Layer
+   ========================================================================= */
+
+#sky-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+}
+
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 48%, rgba(255, 191, 105, 0.08), transparent 68%),
+    radial-gradient(ellipse 100% 40% at 50% 100%, rgba(4, 7, 18, 0.72), transparent 72%);
+  transition: opacity 1.1s ease, background 1.2s ease;
+}
+
+.ambient-glow.is-warm {
+  background:
+    radial-gradient(ellipse 75% 52% at 50% 42%, rgba(255, 182, 88, 0.16), transparent 68%),
+    radial-gradient(ellipse 100% 38% at 50% 100%, rgba(4, 7, 18, 0.65), transparent 72%);
+}
+
+/* =========================================================================
+   Floating Top Bar
+   ========================================================================= */
+
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(12px + var(--safe-top)) 16px 14px;
+  pointer-events: none;
+  transition: background 0.4s ease;
+}
+
+.top-bar.has-scrim {
+  background: linear-gradient(180deg, rgba(4, 8, 20, 0.86) 0%, rgba(4, 8, 20, 0.42) 66%, transparent 100%);
+}
+
+.top-nav-btn,
+.audio-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 193, 120, 0.24);
+  background: rgba(8, 16, 36, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--gold-bright);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: opacity 0.35s ease, transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.top-nav-btn:active,
+.audio-btn:active {
+  transform: scale(0.95);
+}
+
+.top-nav-btn.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-6px);
+}
+
+.audio-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+
+.audio-bars i {
+  display: block;
+  width: 2px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--gold-champagne);
+  opacity: 0.65;
+  transition: height 0.25s ease, opacity 0.25s ease;
+}
+
+.audio-btn.is-playing {
+  border-color: rgba(245, 216, 154, 0.45);
+  background: rgba(16, 29, 58, 0.68);
+}
+
+.audio-btn.is-playing .audio-bars i {
+  opacity: 1;
+  animation: soundBar 1.15s ease-in-out infinite;
+}
+
+.audio-btn.is-playing .audio-bars i:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.audio-btn.is-playing .audio-bars i:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+.audio-btn.is-playing .audio-bars i:nth-child(3) {
+  animation-delay: 0.44s;
+}
+
+@keyframes soundBar {
+  0%, 100% { height: 3px; }
+  50% { height: 11px; }
+}
+
+/* =========================================================================
+   Stage & Scene Transitions
+   ========================================================================= */
+
+.stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px) scale(0.985);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.75s;
+}
+
+.scene.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+/* Shared Typography & Buttons */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  color: var(--gold-champagne);
+  opacity: 0.88;
+}
+
+.gold-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 209, 138, 0.56);
+  background: linear-gradient(180deg, rgba(230, 193, 120, 0.22), rgba(184, 140, 66, 0.14));
+  box-shadow:
+    0 6px 24px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 244, 214, 0.28);
+  color: var(--gold-bright);
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: transform 0.22s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gold-btn:active {
+  transform: scale(0.96);
+  background: linear-gradient(180deg, rgba(230, 193, 120, 0.32), rgba(184, 140, 66, 0.22));
+}
+
+.gold-btn-lg {
+  min-height: 48px;
+  padding: 0 30px;
+  font-size: 15px;
+  box-shadow:
+    0 8px 28px rgba(230, 193, 120, 0.18),
+    inset 0 1px 0 rgba(255, 244, 214, 0.35);
+}
+
+.btn-star {
+  font-size: 12px;
+  color: var(--gold-champagne);
+}
+
+.ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 234, 248, 0.2);
+  background: rgba(10, 19, 42, 0.48);
+  color: var(--ink-mist);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: opacity 0.3s ease, transform 0.2s ease;
+}
+
+.ghost-btn:active {
+  transform: scale(0.96);
+}
+
+.ghost-btn.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.text-link-btn {
+  background: none;
+  border: none;
+  padding: 8px 16px;
+  color: var(--ink-whisper);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(230, 193, 120, 0.35);
+}
+
+/* =========================================================================
+   ACT 0 · 星河初启
+   ========================================================================= */
+
+.scene-intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(52px + var(--safe-top)) 24px calc(28px + var(--safe-bottom));
+}
+
+.intro-inner {
+  width: 100%;
+  max-width: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hairline-vertical {
+  width: 1px;
+  height: 28px;
+  margin: 16px 0 18px;
+  background: linear-gradient(180deg, rgba(230, 193, 120, 0), rgba(230, 193, 120, 0.72), rgba(230, 193, 120, 0));
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 8vw, 35px);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 24px rgba(245, 216, 154, 0.26);
+  margin-bottom: 14px;
+}
+
+.hero-subtitle {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  line-height: 1.9;
+  letter-spacing: 0.08em;
+  color: var(--ink-mist);
+  margin-bottom: clamp(24px, 5vh, 42px);
+}
+
+.ignite-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.ignite-orb {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  border: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 190, 102, 0.16) 0%, rgba(16, 30, 64, 0.35) 56%, transparent 74%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ignite-orb:active {
+  transform: scale(0.94);
+}
+
+.astrolabe-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: slowSpin 38s linear infinite;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.orb-core {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 224, 158, 0.26), rgba(14, 26, 54, 0.72) 72%);
+  border: 1px solid rgba(245, 216, 154, 0.42);
+  box-shadow:
+    0 0 34px rgba(255, 184, 92, 0.28),
+    inset 0 0 18px rgba(255, 220, 150, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: orbPulse 3.4s ease-in-out infinite;
+}
+
+@keyframes orbPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 28px rgba(255, 184, 92, 0.24),
+      inset 0 0 16px rgba(255, 220, 150, 0.14);
+  }
+  50% {
+    box-shadow:
+      0 0 46px rgba(255, 194, 108, 0.46),
+      inset 0 0 22px rgba(255, 226, 162, 0.28);
+  }
+}
+
+/* Living Candle Flame Component */
+.candle-flame {
+  position: relative;
+  display: block;
+  width: 16px;
+  height: 26px;
+  margin-bottom: 1px;
+  transform-origin: center bottom;
+  animation: flameSway 2.4s ease-in-out infinite;
+}
+
+.candle-flame-sm {
+  width: 13px;
+  height: 21px;
+}
+
+.flame-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 52% 52% 48% 48% / 68% 68% 32% 32%;
+  background: radial-gradient(ellipse at 50% 72%, #fff8dc 0%, #ffc464 46%, rgba(255, 132, 48, 0.85) 85%, rgba(255, 120, 40, 0) 100%);
+  box-shadow:
+    0 0 18px rgba(255, 188, 92, 0.9),
+    0 0 36px rgba(255, 158, 66, 0.55);
+}
+
+.flame-inner {
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 44%;
+  height: 54%;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+  background: linear-gradient(180deg, #ffffff 10%, #fff0bf 80%);
+}
+
+@keyframes flameSway {
+  0%, 100% { transform: rotate(-2.5deg) scaleY(1); }
+  35% { transform: rotate(2.8deg) scaleY(1.06); }
+  68% { transform: rotate(-1.6deg) scaleY(0.96); }
+}
+
+.candle-wick {
+  width: 1.5px;
+  height: 4px;
+  background: #5b432c;
+  border-radius: 1px;
+}
+
+.candle-stem {
+  width: 11px;
+  height: 20px;
+  border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(90deg, #e7d9bf 0%, #fffaf0 48%, #d4c09e 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.ignite-hint {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  color: var(--gold-bright);
+  animation: gentleFade 2.8s ease-in-out infinite;
+}
+
+@keyframes gentleFade {
+  0%, 100% { opacity: 0.62; }
+  50% { opacity: 1; }
+}
+
+.intro-footnote {
+  margin-top: clamp(24px, 5vh, 44px);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--ink-whisper);
+}
+
+/* =========================================================================
+   ACT 1 · 星光绘本 (3 Customized Storybook Chapters)
+   ========================================================================= */
+
+.scene-story {
+  display: flex;
+  justify-content: center;
+  padding: calc(54px + var(--safe-top)) 18px calc(18px + var(--safe-bottom));
+}
+
+.story-shell {
+  width: 100%;
+  max-width: 420px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.story-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 2px 0;
+  flex-shrink: 0;
+}
+
+.progress-star {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: none;
+  color: rgba(230, 193, 120, 0.38);
+  font-family: var(--font-serif);
+  font-size: 12px;
+  padding: 4px 6px;
+  cursor: pointer;
+  transition: color 0.35s ease, transform 0.35s ease;
+}
+
+.progress-star .star-glyph {
+  font-size: 11px;
+}
+
+.progress-star.is-active {
+  color: var(--gold-bright);
+  transform: scale(1.08);
+  text-shadow: 0 0 12px rgba(245, 216, 154, 0.55);
+}
+
+.progress-star.is-visited {
+  color: rgba(230, 193, 120, 0.72);
+}
+
+.progress-line {
+  width: 32px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(230, 193, 120, 0.14), rgba(230, 193, 120, 0.42), rgba(230, 193, 120, 0.14));
+}
+
+.story-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+
+.story-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(22px) scale(0.98);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.story-card.is-prev {
+  transform: translateX(-22px) scale(0.98);
+}
+
+.story-card.is-current {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0) scale(1);
+}
+
+.art-frame {
+  position: relative;
+  flex: 0 1 auto;
+  height: min(50dvh, 430px);
+  max-height: 100%;
+  aspect-ratio: 3 / 4;
+  max-width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(230, 193, 120, 0.32);
+  background: #081229;
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.56),
+    0 0 36px rgba(230, 193, 120, 0.1);
+}
+
+.art-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.015);
+  transition: transform 6s ease-out;
+}
+
+.story-card.is-current .art-frame img {
+  transform: scale(1);
+}
+
+.art-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(6, 12, 28, 0.14) 0%, transparent 24%, transparent 72%, rgba(6, 12, 28, 0.45) 100%);
+}
+
+/* Museum hairline corner ornaments */
+.art-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: rgba(248, 226, 178, 0.6);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.art-corner.tl { top: 8px; left: 8px; border-width: 1px 0 0 1px; }
+.art-corner.tr { top: 8px; right: 8px; border-width: 1px 1px 0 0; }
+.art-corner.bl { bottom: 8px; left: 8px; border-width: 0 0 1px 1px; }
+.art-corner.br { bottom: 8px; right: 8px; border-width: 0 1px 1px 0; }
+
+.story-copy {
+  width: 100%;
+  max-width: 356px;
+  text-align: center;
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+
+.chapter-tag {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  color: var(--gold-champagne);
+  margin-bottom: 5px;
+}
+
+.chapter-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--ink-starlight);
+  margin-bottom: 8px;
+}
+
+.chapter-desc {
+  font-family: var(--font-serif);
+  font-size: 13.8px;
+  line-height: 1.82;
+  letter-spacing: 0.04em;
+  color: var(--ink-mist);
+  text-align: justify;
+  text-align-last: center;
+}
+
+.story-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+  padding-top: 4px;
+}
+
+.swipe-tip {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--ink-whisper);
+}
+
+/* =========================================================================
+   ACT 2 · 亲启火漆信封 (3D Tactile Wax-Seal Envelope)
+   ========================================================================= */
+
+.scene-envelope {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(56px + var(--safe-top)) 20px calc(28px + var(--safe-bottom));
+}
+
+.envelope-layout {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.candle-altar {
+  position: relative;
+  height: 76px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.altar-halo {
+  position: absolute;
+  top: -12px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 188, 96, 0.34) 0%, rgba(255, 166, 72, 0.1) 48%, transparent 72%);
+  animation: orbPulse 3s ease-in-out infinite;
+}
+
+.altar-candle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.altar-wick {
+  width: 1.5px;
+  height: 4px;
+  background: #553d27;
+}
+
+.altar-body {
+  width: 13px;
+  height: 30px;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(90deg, #e5d4b4 0%, #fff8eb 45%, #ceb892 100%);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.altar-base {
+  width: 34px;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8e6c34, #f0cf8c, #8e6c34);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.envelope-heading {
+  margin-bottom: 28px;
+}
+
+.envelope-lead {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--gold-bright);
+}
+
+/* 3D Envelope */
+.envelope-stage {
+  position: relative;
+  width: min(86vw, 316px);
+  height: min(56vw, 206px);
+  perspective: 1100px;
+  cursor: pointer;
+  margin-bottom: 26px;
+}
+
+.envelope-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  border-radius: 8px;
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.62),
+    0 0 38px rgba(230, 193, 120, 0.12);
+  transition: transform 0.35s ease;
+}
+
+.envelope-stage:active .envelope-3d {
+  transform: scale(0.975);
+}
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: linear-gradient(155deg, #0f1d3d 0%, #091227 100%);
+  border: 1px solid rgba(230, 193, 120, 0.34);
+}
+
+/* Peeking cream letter inside */
+.env-letter-peek {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 10%;
+  bottom: 10%;
+  z-index: 2;
+  border-radius: 5px;
+  background: linear-gradient(180deg, var(--paper-top), var(--paper-bottom));
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.32);
+  padding: 10px;
+  transform: translateY(0);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
+}
+
+.peek-border {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(184, 140, 66, 0.36);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 14px;
+  gap: 8px;
+}
+
+.peek-star {
+  font-size: 11px;
+  color: var(--gold-antique);
+}
+
+.peek-salutation {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--paper-ink);
+}
+
+.peek-line {
+  width: 58%;
+  height: 1px;
+  background: rgba(102, 85, 67, 0.24);
+}
+
+.peek-line.short {
+  width: 36%;
+}
+
+/* Envelope Front Folds */
+.env-fold-left,
+.env-fold-right {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.env-fold-left {
+  background: linear-gradient(110deg, #162850 0%, #102042 100%);
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+}
+
+.env-fold-right {
+  background: linear-gradient(250deg, #15264c 0%, #0e1c3b 100%);
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+}
+
+.env-fold-bottom {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(245, 216, 154, 0.08), transparent 62%),
+    linear-gradient(180deg, #182b56 0%, #101f41 100%);
+  clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+  border-bottom: 1px solid rgba(230, 193, 120, 0.34);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 13px;
+}
+
+.env-address {
+  text-align: center;
+  padding-top: 26px;
+}
+
+.env-to-label {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  letter-spacing: 0.28em;
+  color: rgba(230, 193, 120, 0.72);
+  margin-bottom: 3px;
+}
+
+.env-recipient {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--gold-bright);
+  margin-bottom: 2px;
+}
+
+.env-meta {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: rgba(214, 224, 244, 0.56);
+}
+
+/* Top Folding Flap */
+.env-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 0.78s cubic-bezier(0.32, 0.72, 0.24, 1);
+  pointer-events: none;
+}
+
+.env-flap-triangle {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, #1b3161 0%, #122349 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 51%);
+  border-top: 1px solid rgba(242, 209, 138, 0.46);
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.38));
+}
+
+/* Embossed Wax Seal */
+.wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: 6;
+  width: 52px;
+  height: 52px;
+  transform: translate(-50%, -50%);
+  border-radius: 52% 48% 51% 49% / 48% 52% 49% 51%;
+  background: radial-gradient(circle at 34% 30%, #be3c46 0%, var(--seal-crimson) 52%, var(--seal-crimson-deep) 100%);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.55),
+    0 0 22px rgba(230, 193, 120, 0.34),
+    inset 0 2px 3px rgba(255, 210, 196, 0.34),
+    inset 0 -3px 6px rgba(40, 6, 10, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: sealPulse 2.8s ease-in-out infinite;
+  transition: opacity 0.38s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wax-ring {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(248, 222, 166, 0.52);
+}
+
+.wax-char {
+  font-family: var(--font-calligraphy);
+  font-size: 21px;
+  color: #f9e2b4;
+  text-shadow: 0 1px 2px rgba(48, 8, 12, 0.72);
+  line-height: 1;
+}
+
+@keyframes sealPulse {
+  0%, 100% {
+    box-shadow:
+      0 6px 18px rgba(0, 0, 0, 0.55),
+      0 0 18px rgba(230, 193, 120, 0.28),
+      inset 0 2px 3px rgba(255, 210, 196, 0.34),
+      inset 0 -3px 6px rgba(40, 6, 10, 0.55);
+  }
+  50% {
+    box-shadow:
+      0 6px 20px rgba(0, 0, 0, 0.55),
+      0 0 32px rgba(248, 218, 148, 0.58),
+      inset 0 2px 3px rgba(255, 210, 196, 0.42),
+      inset 0 -3px 6px rgba(40, 6, 10, 0.55);
+  }
+}
+
+/* Open state animations */
+.envelope-3d.is-opening .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.45);
+  animation: none;
+}
+
+.envelope-3d.is-opening .env-flap {
+  transform: rotateX(-178deg);
+  z-index: 1;
+}
+
+.envelope-3d.is-opening .env-letter-peek {
+  transform: translateY(-58%);
+  z-index: 4;
+}
+
+.envelope-hint {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  color: var(--gold-bright);
+  opacity: 0.85;
+  transition: opacity 0.35s ease;
+}
+
+/* =========================================================================
+   ACT 3 · 写给曾哲学姐的一封信 (Heirloom Ivory Parchment Letter)
+   ========================================================================= */
+
+.scene-letter {
+  display: flex;
+  flex-direction: column;
+}
+
+.letter-scroll {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: calc(68px + var(--safe-top)) 16px calc(38px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  touch-action: pan-y;
+}
+
+.letter-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.letter-paper {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 10px;
+  padding: 12px;
+  background:
+    radial-gradient(circle at 18% 8%, rgba(255, 252, 242, 0.92), transparent 52%),
+    linear-gradient(180deg, var(--paper-top) 0%, #f7efe0 54%, var(--paper-bottom) 100%);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.62),
+    0 0 48px rgba(255, 198, 118, 0.16);
+  color: var(--paper-ink);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Subtle paper grain overlay */
+.letter-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  pointer-events: none;
+  opacity: 0.28;
+  background-image: radial-gradient(rgba(122, 92, 54, 0.18) 0.5px, transparent 0.5px);
+  background-size: 14px 14px;
+}
+
+.paper-inner-frame {
+  position: relative;
+  border: 1px solid rgba(184, 140, 66, 0.36);
+  border-radius: 6px;
+  padding: 26px 22px 28px;
+}
+
+.paper-inner-frame::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(184, 140, 66, 0.16);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.letter-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.letter-postmark {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  color: var(--gold-antique);
+}
+
+.letter-divider {
+  width: 44px;
+  height: 1px;
+  margin: 12px auto 0;
+  background: linear-gradient(90deg, transparent, rgba(184, 140, 66, 0.68), transparent);
+}
+
+.letter-salutation {
+  font-family: var(--font-serif);
+  font-size: 17.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #241b12;
+  margin-bottom: 18px;
+}
+
+.letter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.letter-body p {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 2.02;
+  letter-spacing: 0.03em;
+  color: var(--paper-ink);
+  text-indent: 2em;
+  text-align: justify;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.scene-letter.is-active .letter-body p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scene-letter.is-active .letter-body p:nth-child(1) { transition-delay: 0.04s; }
+.scene-letter.is-active .letter-body p:nth-child(2) { transition-delay: 0.09s; }
+.scene-letter.is-active .letter-body p:nth-child(3) { transition-delay: 0.14s; }
+.scene-letter.is-active .letter-body p:nth-child(4) { transition-delay: 0.19s; }
+.scene-letter.is-active .letter-body p:nth-child(5) { transition-delay: 0.24s; }
+.scene-letter.is-active .letter-body p:nth-child(6) { transition-delay: 0.29s; }
+.scene-letter.is-active .letter-body p:nth-child(7) { transition-delay: 0.34s; }
+.scene-letter.is-active .letter-body p:nth-child(8) { transition-delay: 0.39s; }
+.scene-letter.is-active .letter-body p:nth-child(9) { transition-delay: 0.44s; }
+
+.letter-body p.letter-highlight {
+  text-indent: 0;
+  text-align: center;
+  margin: 4px 0;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: rgba(184, 140, 66, 0.11);
+  border-top: 1px solid rgba(184, 140, 66, 0.28);
+  border-bottom: 1px solid rgba(184, 140, 66, 0.28);
+  font-size: 15.8px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #6b3612;
+}
+
+.letter-footer {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(184, 140, 66, 0.32);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.letter-stamp {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(148, 42, 50, 0.72);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-calligraphy);
+  font-size: 13px;
+  line-height: 1.05;
+  color: rgba(148, 42, 50, 0.82);
+  transform: rotate(-4deg);
+  flex-shrink: 0;
+}
+
+.letter-signature {
+  text-align: right;
+}
+
+.sig-role {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--paper-ink-soft);
+  margin-bottom: 4px;
+}
+
+.sig-name {
+  font-family: var(--font-calligraphy);
+  font-size: 24px;
+  letter-spacing: 0.18em;
+  color: #241b12;
+  margin-bottom: 4px;
+}
+
+.sig-date {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--paper-ink-soft);
+}
+
+.letter-actions {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 440px;
+}
+
+/* =========================================================================
+   ACT 4 · 满天烟花 · 21 岁星愿 (Interactive Fireworks Finale)
+   ========================================================================= */
+
+.scene-finale {
+  pointer-events: none;
+}
+
+.scene-finale.is-active {
+  pointer-events: none;
+}
+
+.finale-overlay {
+  width: 100%;
+  height: 100%;
+  padding: calc(74px + var(--safe-top)) 24px calc(22px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.finale-message {
+  pointer-events: none;
+  margin-top: 4vh;
+  padding: 12px 20px;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(4, 8, 20, 0.56) 0%, rgba(4, 8, 20, 0.22) 60%, transparent 100%);
+  text-shadow: 0 2px 14px rgba(4, 7, 18, 0.96), 0 0 32px rgba(4, 7, 18, 0.85);
+}
+
+.finale-en {
+  margin-top: 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  color: var(--gold-champagne);
+  opacity: 0.94;
+}
+
+.finale-title {
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(27px, 7.8vw, 34px);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  color: var(--gold-bright);
+  text-shadow:
+    0 0 24px rgba(255, 206, 122, 0.45),
+    0 2px 16px rgba(4, 7, 18, 0.98);
+}
+
+.finale-wish {
+  margin-top: 14px;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  line-height: 1.95;
+  letter-spacing: 0.08em;
+  color: rgba(240, 245, 255, 0.88);
+}
+
+.wish-zone {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.wish-candle-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(230, 193, 120, 0.28);
+  background: rgba(8, 16, 36, 0.48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.wish-candle-btn:active {
+  transform: scale(0.96);
+}
+
+.wish-candle-visual {
+  position: relative;
+  height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.wish-candle-visual .candle-flame {
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.wish-candle-visual.is-blown .candle-flame {
+  opacity: 0;
+  transform: scale(0.2) translateY(-10px);
+  animation: none;
+}
+
+.wish-smoke {
+  position: absolute;
+  top: 4px;
+  width: 10px;
+  height: 22px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(245, 224, 178, 0.65), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wish-candle-visual.is-blown .wish-smoke {
+  animation: smokeRise 1.8s ease-out forwards;
+}
+
+@keyframes smokeRise {
+  0% { opacity: 0.8; transform: translateY(10px) scale(0.6); }
+  100% { opacity: 0; transform: translateY(-26px) scale(2.1); }
+}
+
+.wish-wick {
+  width: 1.5px;
+  height: 4px;
+  background: #61472f;
+}
+
+.wish-wax {
+  width: 12px;
+  height: 24px;
+  border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(90deg, #e7d7b8, #fff8ec 50%, #cdb68e);
+}
+
+.wish-label {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  letter-spacing: 0.1em;
+  color: var(--gold-bright);
+}
+
+.finale-tap-tip {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  color: var(--ink-whisper);
+  pointer-events: none;
+}
+
+.finale-dock {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 193, 120, 0.24);
+  background: rgba(7, 14, 32, 0.64);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dock-btn {
+  border: none;
+  background: none;
+  padding: 8px 12px;
+  color: var(--gold-bright);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+
+.dock-btn:active {
+  background: rgba(230, 193, 120, 0.16);
+}
+
+.dock-sep {
+  width: 1px;
+  height: 12px;
+  background: rgba(230, 193, 120, 0.26);
+}
+
+/* =========================================================================
+   Compact Mobile Viewport Adjustments (e.g. iPhone SE 375x667)
+   ========================================================================= */
+
+@media (max-height: 700px) {
+  .art-frame {
+    height: min(44dvh, 330px);
+  }
+  .chapter-title {
+    font-size: 16.5px;
+    margin-bottom: 5px;
+  }
+  .chapter-desc {
+    font-size: 13px;
+    line-height: 1.72;
+  }
+  .ignite-orb {
+    width: 152px;
+    height: 152px;
+  }
+  .envelope-heading {
+    margin-bottom: 18px;
+  }
+  .candle-altar {
+    height: 62px;
+    margin-bottom: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astrolabe-ring,
+  .orb-core,
+  .candle-flame,
+  .wax-seal,
+  .ignite-hint {
+    animation: none;
+  }
+}
